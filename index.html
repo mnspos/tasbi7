@@ -1,57 +1,294 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سياسة الخصوصية - سبح بحمد ربك</title>
+    <title>دريس ميلوديكا | بورتفوليو رقمي</title>
+    <meta name="description" content="دريس ميلوديكا مصمم رقمي ومنتج صوتي يبتكر هويات جريئة وتجارب ويب عالية الأداء.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="styles.css">
-    <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            direction: rtl;
-            text-align: right;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 0;
-        }
-        .container {
-            max-width: 800px;
-            margin: 50px auto;
-            padding: 20px;
-            background: #fff;
-            border-radius: 10px;
-            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
-        }
-        h1, h2 {
-            color: #2c3e50;
-        }
-        p {
-            color: #555;
-            line-height: 1.6;
-        }
-    </style>
+    <script defer src="script.js"></script>
 </head>
 <body>
-    <div class="container">
-        <h1>سياسة الخصوصية</h1>
-        <p>آخر تحديث:2025-01-31</p>
-        <h2>مقدمة</h2>
-        <p>مرحبًا بك في تطبيق "سبح بحمد ربك". نحن نحترم خصوصيتك ونرغب في توضيح كيفية تعاملنا مع بياناتك.</p>
-        
-        <h2>عدم جمع البيانات</h2>
-        <p>هذا التطبيق لا يقوم بجمع أي بيانات شخصية من المستخدمين. لا يتم تخزين أي معلومات، سواء كانت شخصية أو غير ذلك، عند استخدام التطبيق.</p>
-        
-        <h2>عدم استخدام الإعلانات</h2>
-        <p>نحن لا نستخدم أي إعلانات داخل التطبيق، ولا نشارك أي بيانات مع جهات خارجية.</p>
-        
-        <h2>أذونات التطبيق</h2>
-        <p>التطبيق لا يطلب أي أذونات خاصة من جهازك، مما يضمن عدم الوصول إلى أي بيانات شخصية.</p>
-        
-        <h2>التعديلات على سياسة الخصوصية</h2>
-        <p>قد نقوم بتحديث سياسة الخصوصية من وقت لآخر. أي تغييرات سيتم نشرها في هذه الصفحة.</p>
-        
-        <h2>اتصل بنا</h2>
-        <p>إذا كان لديك أي استفسارات حول سياسة الخصوصية، يمكنك التواصل معنا عبر البريد الإلكتروني: contacttahbih@gmail.com</p>
-    </div>
+    <header class="site-header" data-animate>
+        <div class="container header__inner">
+            <a class="brand" href="#hero" aria-label="Drays Melodica">
+                Drays<span>Melodica</span>
+            </a>
+            <nav class="nav" aria-label="القائمة الرئيسية">
+                <ul class="nav-links">
+                    <li><a href="#work">الأعمال</a></li>
+                    <li><a href="#services">الخدمات</a></li>
+                    <li><a href="#about">عنّي</a></li>
+                    <li><a href="#contact">تواصل</a></li>
+                </ul>
+            </nav>
+            <a class="button button--ghost" href="mailto:hello@draysmelodica.com">ابدأ مشروعك</a>
+            <button class="nav-toggle" aria-label="فتح القائمة">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="hero">
+            <div class="container hero__grid">
+                <div class="hero__content" data-animate>
+                    <p class="kicker">مصمم واجهات ومنتج صوتي مستقل</p>
+                    <h1>أحوّل الأفكار المسموعة إلى تجارب رقمية نابضة بالحياة.</h1>
+                    <p>أصمم منصات موسيقية، مواقع بورتفوليو، وتجارب تفاعلية تساعد العلامات العربية على الظهور بجرأة وثقة.</p>
+                    <div class="hero__actions">
+                        <a class="button" href="#work">استكشف الأعمال</a>
+                        <button class="button button--secondary" data-scroll="#contact">جلسة استكشاف مجانية</button>
+                    </div>
+                    <div class="hero__stats">
+                        <div class="stat">
+                            <span>+10</span>
+                            <p>سنوات خبرة</p>
+                        </div>
+                        <div class="stat">
+                            <span>58</span>
+                            <p>مشروع مكتمل</p>
+                        </div>
+                        <div class="stat">
+                            <span>12 دولة</span>
+                            <p>عملاء حول العالم</p>
+                        </div>
+                    </div>
+                    <div class="hero__brands">
+                        <span>موثوق من</span>
+                        <div class="brand-list">
+                            <p>Pulse FM</p>
+                            <p>Najm Studio</p>
+                            <p>Wave Labs</p>
+                            <p>أثير</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero__visual" data-animate>
+                    <div class="hero-card">
+                        <div class="hero-card__tag">جلسة عمل مباشرة</div>
+                        <h3>جلسات إستراتيجية بإيقاع سريع</h3>
+                        <p>مخططات تجارب المستخدم، لوحات إلهام تفاعلية، ومسارات صوتية مخصصة لكل مشروع.</p>
+                        <ul>
+                            <li>تحويل هوية صوتية إلى واجهة</li>
+                            <li>مراسم تدفق المستخدم</li>
+                            <li>تجارب ويب تفاعلية</li>
+                        </ul>
+                        <div class="hero-card__footer">
+                            <span>جاهز للبدء خلال 72 ساعة</span>
+                            <button class="chip" data-scroll="#contact">احجز موعداً</button>
+                        </div>
+                    </div>
+                    <div class="floating-metric">
+                        <strong>95%</strong>
+                        <span>معدل رضا العملاء</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section" data-animate>
+            <div class="container split">
+                <div>
+                    <p class="kicker">نبذة سريعة</p>
+                    <h2>أعمل عند تقاطع الصوت والتجربة الرقمية.</h2>
+                    <p>أمزج بين الموسيقى، التصميم، والبرمجة لأصنع مسارات عميل محبوكة التفاصيل. أركز على السرعة، الأداء، وخلق إحساس عاطفي ملموس داخل كل واجهة.</p>
+                </div>
+                <div class="highlights">
+                    <article>
+                        <h3>نهج معماري</h3>
+                        <p>أبدأ بتحليل رحلة المستخدم ثم أبني النظام البصري والحركي حوله لضمان استمرارية العلامة.</p>
+                    </article>
+                    <article>
+                        <h3>مختبر مصغّر</h3>
+                        <p>أستخدم أدواتي الخاصة لاختبار ألوان، درجات صوتية، وتفاعلات دقيقة قبل إطلاقها.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="section section--soft" data-animate>
+            <div class="container">
+                <div class="section__header">
+                    <p class="kicker">الخدمات</p>
+                    <h2>حلول مصممة حول هوية علامتك.</h2>
+                </div>
+                <div class="services-grid">
+                    <article class="service-card">
+                        <span class="service-card__id">01</span>
+                        <h3>تصميم هوية سمعية وبصرية</h3>
+                        <p>بناء نظام كامل من الألوان، الخطوط، التأثيرات الصوتية والشعارات المتحركة.</p>
+                        <ul>
+                            <li>دليل علامات مرئي/صوتي</li>
+                            <li>Motion Logo</li>
+                            <li>مكتبة تأثيرات خاصة</li>
+                        </ul>
+                    </article>
+                    <article class="service-card">
+                        <span class="service-card__id">02</span>
+                        <h3>تجربة مستخدم ومواقع ويب</h3>
+                        <p>نماذج تفاعلية مبنية بـ HTML/CSS/JS أو Webflow مع تحسين للأداء.</p>
+                        <ul>
+                            <li>خرائط رحلة العميل</li>
+                            <li>تصميم واجهات تفاعلية</li>
+                            <li>تكامل CMS/Headless</li>
+                        </ul>
+                    </article>
+                    <article class="service-card">
+                        <span class="service-card__id">03</span>
+                        <h3>إنتاج بودكاست وعروض مباشرة</h3>
+                        <p>إشراف على التسجيل، المكساج، وتجهيز هوية مشروع البودكاست كاملة.</p>
+                        <ul>
+                            <li>هوية صوتية للحلقات</li>
+                            <li>لوحة ضيوف تفاعلية</li>
+                            <li>تصميم صفحات الهبوط</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="work" class="section" data-animate>
+            <div class="container">
+                <div class="section__header">
+                    <p class="kicker">أعمال مختارة</p>
+                    <h2>مشاريع تربط بين الإحساس والصوت.</h2>
+                    <div class="filters">
+                        <button class="chip chip--active" data-filter="all">الكل</button>
+                        <button class="chip" data-filter="branding">هويات</button>
+                        <button class="chip" data-filter="product">منتجات رقمية</button>
+                        <button class="chip" data-filter="experience">تجارب مباشرة</button>
+                    </div>
+                </div>
+                <div class="work-grid">
+                    <article class="project-card" data-category="branding">
+                        <img src="https://images.unsplash.com/photo-1485579149621-3123dd979885?auto=format&fit=crop&w=900&q=60" alt="هوية إذاعة Pulse FM">
+                        <div class="project-card__body">
+                            <span>2024 · Pulse FM</span>
+                            <h3>منظومة صوتية وهوية بث مباشر</h3>
+                            <p>بناء هوية مرئية وصوتية لإذاعة مستقلة تعتمد على الإيقاعات الإلكترونية.</p>
+                            <a href="#" class="link">دراسة الحالة</a>
+                        </div>
+                    </article>
+                    <article class="project-card" data-category="product">
+                        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=60" alt="تجربة منصة Najm Studio">
+                        <div class="project-card__body">
+                            <span>2025 · Najm Studio</span>
+                            <h3>منصة تعاون سحابية للمنتجين</h3>
+                            <p>تصميم واجهة داكنة مرنة مع محرّر قوالب صوتية يتفاعل مع الوقت الحقيقي.</p>
+                            <a href="#" class="link">رؤية تفصيلية</a>
+                        </div>
+                    </article>
+                    <article class="project-card" data-category="experience">
+                        <img src="https://images.unsplash.com/photo-1485579149621-3123dd979885?auto=format&fit=crop&w=900&q=60" alt="تجربة Wave Labs">
+                        <div class="project-card__body">
+                            <span>2023 · Wave Labs</span>
+                            <h3>معرض غامر لموسيقى تفاعلية</h3>
+                            <p>خرائط إضاءة، مؤثرات صوتية، وموقع حدث مع بث مباشر للزوار العالميين.</p>
+                            <a href="#" class="link">لقطات خلف الكواليس</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="section section--soft" data-animate>
+            <div class="container">
+                <div class="section__header">
+                    <p class="kicker">آراء العملاء</p>
+                    <h2>شراكات طويلة المدى مبنية على الثقة.</h2>
+                </div>
+                <div class="testimonials">
+                    <article class="testimonial">
+                        <p>«دريس يفهم الموسيقى كأنها واجهة، ويصمم الواجهة وكأنها مقطوعة. التجربة النهائية كانت متناغمة تماماً مع هوية Pulse FM.»</p>
+                        <h4>ليان مراد</h4>
+                        <span>مديرة الإبداع · Pulse FM</span>
+                    </article>
+                    <article class="testimonial">
+                        <p>«في أقل من شهر أطلقنا منصة ناجمة Studio الجديدة. الأداء، الحركة، وحتى صوت ضغط الأزرار صممه بدقة.»</p>
+                        <h4>خالد ضياء</h4>
+                        <span>شريك مؤسس · Najm Studio</span>
+                    </article>
+                    <article class="testimonial">
+                        <p>«أدار الإنتاج والبث المباشر للحدث مع فريقنا وكأنه جزء منه. التفاصيل الصغيرة هي ما جعل التجربة لا تُنسى.»</p>
+                        <h4>مها السبع</h4>
+                        <span>Wave Labs</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="cta" class="cta" data-animate>
+            <div class="container cta__inner">
+                <div>
+                    <p class="kicker">جاهز لتسريع مشروعك؟</p>
+                    <h2>أعمل مع فرق تبحث عن صوت وهوية متميزة.</h2>
+                    <p>يمكننا بدء جلسة استكشافية مدتها 45 دقيقة لوضع خارطة الطريق للمشروع.</p>
+                </div>
+                <div class="cta__actions">
+                    <a class="button" data-scroll="#contact">احجز مكالمة</a>
+                    <a class="button button--ghost" href="Drays-Melodica-CV.pdf" download>تحميل السيرة الذاتية</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section" data-animate>
+            <div class="container contact">
+                <div class="contact__info">
+                    <p class="kicker">تواصل</p>
+                    <h2>أخبرني عن المشروع.</h2>
+                    <p>أفضّل المشاريع التي تجمع بين التصميم، الموسيقى، وتجربة المستخدم. أرسل التفاصيل وسأرد خلال أقل من 24 ساعة.</p>
+                    <ul>
+                        <li><strong>البريد:</strong> hello@draysmelodica.com</li>
+                        <li><strong>واتساب:</strong> +212 655 123 456</li>
+                        <li><strong>الموقع:</strong> طنجة · الرباط · عمل عن بعد</li>
+                    </ul>
+                    <div class="social">
+                        <a href="https://www.behance.net" target="_blank" rel="noreferrer">Behance</a>
+                        <a href="https://www.dribbble.com" target="_blank" rel="noreferrer">Dribbble</a>
+                        <a href="https://www.instagram.com" target="_blank" rel="noreferrer">Instagram</a>
+                    </div>
+                </div>
+                <form class="contact__form" novalidate>
+                    <label>
+                        <span>الاسم الكامل</span>
+                        <input type="text" name="name" required placeholder="مثال: مروان الطيف" />
+                    </label>
+                    <label>
+                        <span>البريد الإلكتروني</span>
+                        <input type="email" name="email" required placeholder="you@email.com" />
+                    </label>
+                    <label>
+                        <span>نوع المشروع</span>
+                        <select name="project">
+                            <option value="branding">هوية سمعية/بصرية</option>
+                            <option value="web">موقع ويب</option>
+                            <option value="podcast">بودكاست</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>نبذة عن المشروع</span>
+                        <textarea name="message" rows="4" placeholder="أخبرني عن التحدي والمدة المتوقعة"></textarea>
+                    </label>
+                    <button class="button" type="submit">أرسل الرسالة</button>
+                    <p class="form-message" data-form-message>لن أشارك بياناتك مع أي طرف ثالث.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer__inner">
+            <p>© <span id="year"></span> Drays Melodica. كل الحقوق محفوظة.</p>
+            <a href="mailto:hello@draysmelodica.com">hello@draysmelodica.com</a>
+        </div>
+    </footer>
+
+    <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
 </body>
 </html>
