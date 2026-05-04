@@ -1,57 +1,671 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سياسة الخصوصية - سبح بحمد ربك</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>MNSPOS - مساعد العملاء الذكي</title>
     <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #7c3aed;
+            --accent: #06b6d4;
+            --bg: #f6f8ff;
+            --surface: #ffffff;
+            --text: #102033;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --shadow: 0 24px 60px rgba(30, 64, 175, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Arial', sans-serif;
-            direction: rtl;
-            text-align: right;
-            background-color: #f4f4f4;
+            min-height: 100vh;
             margin: 0;
-            padding: 0;
+            font-family: "Tahoma", "Arial", sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top right, rgba(37, 99, 235, 0.2), transparent 28rem),
+                radial-gradient(circle at bottom left, rgba(124, 58, 237, 0.14), transparent 24rem),
+                var(--bg);
         }
-        .container {
-            max-width: 800px;
-            margin: 50px auto;
-            padding: 20px;
-            background: #fff;
-            border-radius: 10px;
-            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+
+        button,
+        input {
+            font: inherit;
         }
-        h1, h2 {
-            color: #2c3e50;
+
+        .page {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 42px 0 120px;
         }
-        p {
-            color: #555;
-            line-height: 1.6;
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+            gap: 28px;
+            align-items: center;
+            min-height: 72vh;
+        }
+
+        .hero-card,
+        .feature-card {
+            background: rgba(255, 255, 255, 0.86);
+            border: 1px solid rgba(226, 232, 240, 0.85);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(14px);
+        }
+
+        .hero-card {
+            padding: 42px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 18px;
+            padding: 8px 14px;
+            color: var(--primary-dark);
+            background: rgba(37, 99, 235, 0.1);
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 9px;
+            height: 9px;
+            background: var(--success);
+            border-radius: 50%;
+            box-shadow: 0 0 0 5px rgba(22, 163, 74, 0.13);
+        }
+
+        h1 {
+            margin: 0 0 18px;
+            font-size: clamp(34px, 6vw, 64px);
+            line-height: 1.08;
+            letter-spacing: -1.5px;
+        }
+
+        .gradient-text {
+            color: transparent;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .hero-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.9;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 0 20px;
+            border: 0;
+            border-radius: 16px;
+            cursor: pointer;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 16px 26px rgba(37, 99, 235, 0.28);
+        }
+
+        .btn-soft {
+            color: var(--primary-dark);
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .feature-card {
+            padding: 22px;
+        }
+
+        .feature-icon {
+            display: grid;
+            place-items: center;
+            width: 48px;
+            height: 48px;
+            margin-bottom: 16px;
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 17px;
+            font-size: 22px;
+        }
+
+        .feature-card h3 {
+            margin: 0 0 8px;
+            font-size: 17px;
+        }
+
+        .feature-card p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .chat-launcher {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 20;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 58px;
+            padding: 0 20px;
+            color: white;
+            border: 0;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.35);
+            cursor: pointer;
+            font-weight: 800;
+        }
+
+        .chat-launcher span {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 50%;
+            font-size: 20px;
+        }
+
+        .chat-widget {
+            position: fixed;
+            right: 24px;
+            bottom: 96px;
+            z-index: 30;
+            display: none;
+            width: min(390px, calc(100vw - 32px));
+            overflow: hidden;
+            background: var(--surface);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: 26px;
+            box-shadow: 0 26px 70px rgba(15, 23, 42, 0.24);
+        }
+
+        .chat-widget.is-open {
+            display: block;
+            animation: popIn 0.22s ease;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 18px;
+            color: white;
+            background:
+                radial-gradient(circle at top left, rgba(255, 255, 255, 0.28), transparent 10rem),
+                linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .chat-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .bot-avatar {
+            display: grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 16px;
+            font-size: 24px;
+        }
+
+        .chat-brand h2 {
+            margin: 0;
+            font-size: 17px;
+        }
+
+        .chat-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 3px;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 12px;
+        }
+
+        .chat-status::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+        }
+
+        .chat-close {
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            color: white;
+            border: 0;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.14);
+            cursor: pointer;
+            font-size: 24px;
+        }
+
+        .chat-messages {
+            height: 360px;
+            padding: 18px;
+            overflow-y: auto;
+            background:
+                linear-gradient(rgba(248, 250, 252, 0.86), rgba(248, 250, 252, 0.86)),
+                radial-gradient(circle at top right, rgba(37, 99, 235, 0.1), transparent 15rem);
+        }
+
+        .message {
+            display: flex;
+            margin-bottom: 12px;
+        }
+
+        .message.user {
+            justify-content: flex-start;
+        }
+
+        .message.bot {
+            justify-content: flex-end;
+        }
+
+        .bubble {
+            max-width: 84%;
+            padding: 12px 14px;
+            border-radius: 18px;
+            line-height: 1.75;
+            font-size: 14px;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        .message.user .bubble {
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-bottom-left-radius: 6px;
+        }
+
+        .message.bot .bubble {
+            color: var(--text);
+            background: white;
+            border: 1px solid var(--border);
+            border-bottom-right-radius: 6px;
+        }
+
+        .quick-replies {
+            display: flex;
+            gap: 8px;
+            padding: 0 18px 14px;
+            overflow-x: auto;
+            background: #f8fafc;
+        }
+
+        .quick-reply {
+            flex: 0 0 auto;
+            padding: 9px 12px;
+            color: var(--primary-dark);
+            border: 1px solid rgba(37, 99, 235, 0.18);
+            border-radius: 999px;
+            background: rgba(37, 99, 235, 0.08);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .chat-form {
+            display: flex;
+            gap: 10px;
+            padding: 14px;
+            background: white;
+            border-top: 1px solid var(--border);
+        }
+
+        .chat-input {
+            flex: 1;
+            min-width: 0;
+            height: 46px;
+            padding: 0 14px;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            outline: none;
+            background: #f8fafc;
+        }
+
+        .chat-input:focus {
+            border-color: rgba(37, 99, 235, 0.55);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .send-btn {
+            display: grid;
+            place-items: center;
+            width: 48px;
+            height: 46px;
+            color: white;
+            border: 0;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        @media (max-width: 820px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-card {
+                padding: 28px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .page {
+                width: min(100% - 20px, 1120px);
+                padding-top: 18px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-widget {
+                right: 10px;
+                bottom: 82px;
+                width: calc(100vw - 20px);
+                border-radius: 22px;
+            }
+
+            .chat-launcher {
+                right: 12px;
+                bottom: 14px;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>سياسة الخصوصية</h1>
-        <p>آخر تحديث:2025-01-31</p>
-        <h2>مقدمة</h2>
-        <p>مرحبًا بك في تطبيق "سبح بحمد ربك". نحن نحترم خصوصيتك ونرغب في توضيح كيفية تعاملنا مع بياناتك.</p>
-        
-        <h2>عدم جمع البيانات</h2>
-        <p>هذا التطبيق لا يقوم بجمع أي بيانات شخصية من المستخدمين. لا يتم تخزين أي معلومات، سواء كانت شخصية أو غير ذلك، عند استخدام التطبيق.</p>
-        
-        <h2>عدم استخدام الإعلانات</h2>
-        <p>نحن لا نستخدم أي إعلانات داخل التطبيق، ولا نشارك أي بيانات مع جهات خارجية.</p>
-        
-        <h2>أذونات التطبيق</h2>
-        <p>التطبيق لا يطلب أي أذونات خاصة من جهازك، مما يضمن عدم الوصول إلى أي بيانات شخصية.</p>
-        
-        <h2>التعديلات على سياسة الخصوصية</h2>
-        <p>قد نقوم بتحديث سياسة الخصوصية من وقت لآخر. أي تغييرات سيتم نشرها في هذه الصفحة.</p>
-        
-        <h2>اتصل بنا</h2>
-        <p>إذا كان لديك أي استفسارات حول سياسة الخصوصية، يمكنك التواصل معنا عبر البريد الإلكتروني: contacttahbih@gmail.com</p>
-    </div>
+    <main class="page">
+        <section class="hero" aria-label="مساعد MNSPOS">
+            <div class="hero-card">
+                <div class="eyebrow">مساعد عملاء MNSPOS</div>
+                <h1>شات بوت يجيب عن أسئلة عملائك <span class="gradient-text">بنفس ثيم الموقع</span></h1>
+                <p>
+                    واجهة محادثة عربية جاهزة للإجابة عن الأسئلة الشائعة حول نظام نقاط البيع MNSPOS،
+                    مثل التحميل، نسخ ويندوز وأندرويد، إدارة المخزون، التقارير، والطابعات وقارئ الباركود.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" type="button" data-open-chat>جرّب البوت الآن</button>
+                    <a class="btn btn-soft" href="https://youtube.com/@mns-pos" target="_blank" rel="noopener">شاهد الشروحات</a>
+                </div>
+            </div>
+
+            <div class="feature-grid" aria-label="مميزات البوت">
+                <article class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>إجابات فورية</h3>
+                    <p>يرد على أسئلة العملاء الشائعة بدون انتظار وبأسلوب عربي واضح.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">🧾</div>
+                    <h3>معلومات MNSPOS</h3>
+                    <p>يغطي المبيعات، الفواتير، المخزون، العملاء، التقارير، والتحميل.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>خفيف وسريع</h3>
+                    <p>يعمل مباشرة داخل الصفحة بدون مكتبات خارجية أو خادم إضافي.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>مطابق للثيم</h3>
+                    <p>تصميم حديث بتدرجات زرقاء وبنفس روح موقع POSMNS.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <section class="chat-widget" id="chatWidget" aria-label="شات بوت MNSPOS">
+        <header class="chat-header">
+            <div class="chat-brand">
+                <div class="bot-avatar" aria-hidden="true">🤖</div>
+                <div>
+                    <h2>مساعد MNSPOS</h2>
+                    <div class="chat-status">متصل الآن</div>
+                </div>
+            </div>
+            <button class="chat-close" type="button" id="closeChat" aria-label="إغلاق المحادثة">×</button>
+        </header>
+
+        <div class="chat-messages" id="chatMessages" aria-live="polite">
+            <div class="message bot">
+                <div class="bubble">
+                    أهلاً بك 👋 أنا مساعد MNSPOS. اسألني عن المميزات، التحميل، نسخ البرنامج، المخزون، التقارير أو طرق التواصل.
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-replies" aria-label="أسئلة سريعة">
+            <button class="quick-reply" type="button">ما هو MNSPOS؟</button>
+            <button class="quick-reply" type="button">هل يدعم الطابعات؟</button>
+            <button class="quick-reply" type="button">كيف أحمل التطبيق؟</button>
+            <button class="quick-reply" type="button">هل يوجد نسخة أندرويد؟</button>
+        </div>
+
+        <form class="chat-form" id="chatForm">
+            <input class="chat-input" id="chatInput" type="text" placeholder="اكتب سؤالك هنا..." autocomplete="off" aria-label="اكتب سؤالك">
+            <button class="send-btn" type="submit" aria-label="إرسال">➤</button>
+        </form>
+    </section>
+
+    <button class="chat-launcher" type="button" data-open-chat aria-controls="chatWidget" aria-expanded="false">
+        <span aria-hidden="true">💬</span>
+        تحدث معنا
+    </button>
+
+    <script>
+        const chatWidget = document.getElementById("chatWidget");
+        const chatMessages = document.getElementById("chatMessages");
+        const chatForm = document.getElementById("chatForm");
+        const chatInput = document.getElementById("chatInput");
+        const closeChat = document.getElementById("closeChat");
+        const openChatButtons = document.querySelectorAll("[data-open-chat]");
+        const quickReplies = document.querySelectorAll(".quick-reply");
+
+        const answers = [
+            {
+                keywords: ["ما هو", "تعريف", "mnspos", "نقاط البيع", "pos"],
+                text: "MNSPOS هو نظام نقاط بيع لإدارة المبيعات والفواتير والمخزون والعملاء والتقارير، مع نسخ للكمبيوتر والهاتف."
+            },
+            {
+                keywords: ["تحميل", "احمل", "أنزل", "تنزيل", "نسخة"],
+                text: "يمكنك تحميل النسخة المناسبة من موقع POSMNS: نسخة الهاتف لأندرويد، نسخة الكمبيوتر الرئيسية، أو نسخة الكمبيوتر الثانوية للعمل داخل الشبكة المحلية."
+            },
+            {
+                keywords: ["ويندوز", "كمبيوتر", "الحاسوب", "pc"],
+                text: "نعم، يتوفر برنامج MNSPOS على ويندوز بواجهة مبيعات وإدارة مخزون وتقارير وإعدادات تخصيص."
+            },
+            {
+                keywords: ["اندرويد", "أندرويد", "هاتف", "موبايل", "جوال"],
+                text: "نعم، توجد نسخة أندرويد تساعدك على متابعة وإدارة متجرك من الهاتف."
+            },
+            {
+                keywords: ["طابعة", "الطابعات", "باركود", "قارئ"],
+                text: "يدعم MNSPOS الطابعات وقارئات الباركود الداخلية والخارجية لتسريع البيع وتقليل أخطاء الإدخال."
+            },
+            {
+                keywords: ["مخزون", "المنتجات", "كميات", "تنبيه", "مشتريات"],
+                text: "يوفر النظام إدارة مخزون دقيقة، متابعة للكميات، وتنبيهات عند انخفاض المخزون مع إدارة المشتريات."
+            },
+            {
+                keywords: ["تقارير", "ارباح", "أرباح", "مبيعات", "احصائيات", "إحصائيات"],
+                text: "يوفر MNSPOS تقارير متقدمة عن المبيعات والأرباح والأداء، مما يساعدك على اتخاذ قرارات أفضل."
+            },
+            {
+                keywords: ["عملاء", "العملاء", "زبائن", "الزبائن"],
+                text: "يدعم النظام إدارة العملاء عبر قاعدة بيانات تساعدك على متابعة بيانات العملاء وفواتيرهم."
+            },
+            {
+                keywords: ["ثانوية", "محلية", "شبكة", "فرعية"],
+                text: "نسخة الكمبيوتر الثانوية مخصصة للعمل محلياً مع النسخة الرئيسية داخل نفس الشبكة، وهي مفيدة عند وجود أكثر من نقطة بيع."
+            },
+            {
+                keywords: ["سعر", "اسعار", "أسعار", "باقة", "اشتراك"],
+                text: "الأسعار والباقات تُعرض من خلال الموقع الرسمي حسب احتياج نشاطك. إذا لم تظهر الأسعار، تواصل مع فريق MNSPOS أو أحد الوكلاء."
+            },
+            {
+                keywords: ["تواصل", "دعم", "واتساب", "وكيل", "وكلاء", "اتصل"],
+                text: "يمكنك التواصل مع فريق MNSPOS أو الوكلاء المعتمدين من قسم اتصل بنا أو وكلاؤنا حول العالم في الموقع الرسمي."
+            },
+            {
+                keywords: ["شرح", "شروحات", "يوتيوب", "فيديو"],
+                text: "توجد شروحات فيديو على قناة MNS-POS في يوتيوب، ويمكنك فتحها من زر شاهد الشروحات في الصفحة."
+            }
+        ];
+
+        const fallbackAnswer = "لم أجد إجابة دقيقة لهذا السؤال حالياً. يمكنك السؤال عن التحميل، المميزات، نسخة ويندوز، أندرويد، المخزون، التقارير، الطابعات، أو طرق التواصل.";
+
+        function normalizeText(text) {
+            return text
+                .toLowerCase()
+                .replace(/[إأآا]/g, "ا")
+                .replace(/ى/g, "ي")
+                .replace(/ة/g, "ه")
+                .replace(/[^\u0600-\u06FFa-z0-9\s]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function getBotAnswer(question) {
+            const normalizedQuestion = normalizeText(question);
+            let bestMatch = null;
+            let bestScore = 0;
+
+            answers.forEach((answer) => {
+                const score = answer.keywords.reduce((total, keyword) => {
+                    return normalizedQuestion.includes(normalizeText(keyword)) ? total + 1 : total;
+                }, 0);
+
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestMatch = answer;
+                }
+            });
+
+            return bestMatch ? bestMatch.text : fallbackAnswer;
+        }
+
+        function appendMessage(text, sender) {
+            const message = document.createElement("div");
+            message.className = `message ${sender}`;
+
+            const bubble = document.createElement("div");
+            bubble.className = "bubble";
+            bubble.textContent = text;
+
+            message.appendChild(bubble);
+            chatMessages.appendChild(message);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function askBot(question) {
+            const cleanQuestion = question.trim();
+            if (!cleanQuestion) {
+                return;
+            }
+
+            appendMessage(cleanQuestion, "user");
+            chatInput.value = "";
+
+            window.setTimeout(() => {
+                appendMessage(getBotAnswer(cleanQuestion), "bot");
+            }, 280);
+        }
+
+        function openChat() {
+            chatWidget.classList.add("is-open");
+            openChatButtons.forEach((button) => button.setAttribute("aria-expanded", "true"));
+            window.setTimeout(() => chatInput.focus(), 100);
+        }
+
+        function hideChat() {
+            chatWidget.classList.remove("is-open");
+            openChatButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+
+        openChatButtons.forEach((button) => {
+            button.addEventListener("click", openChat);
+        });
+
+        closeChat.addEventListener("click", hideChat);
+
+        chatForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            askBot(chatInput.value);
+        });
+
+        quickReplies.forEach((button) => {
+            button.addEventListener("click", () => {
+                openChat();
+                askBot(button.textContent);
+            });
+        });
+    </script>
 </body>
 </html>
